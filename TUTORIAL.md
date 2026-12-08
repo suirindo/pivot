@@ -81,6 +81,9 @@ Once installed, you can start the bootstrapping process.
     *   `-n, --namespace string`: Namespace for Gitea and pivot's secrets (default "pivot").
     *   `--password-file string`: Read the Gitea `pivot` user's password from a file, or `-` for stdin (or set `PIVOT_PASSWD`). If not set, one is generated.
     *   `-r, --remote string`: Set the remote repository domain (default "git.local.net").
+    *   `-u, --user string`: Set the Gitea user (default `pivot`).
+    *   `-c, --context string`: Use a named Kubernetes context instead of the current one.
+    *   `--argocd-host string`: Set the Argo CD hostname used for SSO through Gitea (default `argocd.local.net`).
     *   `-d, --dry-run`: Simulate the process without making changes to the cluster.
     *   `--argocd-version`, `--cert-manager-version`, `--valkey-operator-version`, `--postgres-operator-version`, `--forge-operator-version`: Install a different release of a component than the one this pivot release pins, or `latest` for its newest GitHub release. See [Component versions](README.md#component-versions).
 
@@ -169,7 +172,7 @@ Once pushed, ArgoCD will automatically detect the changes in the repository and 
     ```bash
     kubectl -n pivot get pods
     ```
-*   **Logs**: View logs of specific pods for debugging.
+*   **Logs**: View logs of a specific pod. If you installed into a custom namespace, replace `pivot` with that namespace.
     ```bash
-    kubectl logs <pod-name>
+    kubectl -n pivot logs <pod-name>
     ```
